@@ -1,15 +1,14 @@
-import React from 'react'
+import React from "react";
+// Import dari Layouts dan Fragments, BUKAN Elements
 import AuthLayout from "../components/Layouts/AuthLayout";
 import FormSignUp from "../components/Fragments/FormSignUp";
 
-function signUp() {
+const SignUpPage = () => {
   return (
-    <>
-    <AuthLayout>
-        <FormSignUp />
+    <AuthLayout title="Create an account" type="register">
+      <FormSignUp />
     </AuthLayout>
-    </>
-  )
-}
+  );
+};
 
-export default signUp
+export default SignUpPage;

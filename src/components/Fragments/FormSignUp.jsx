@@ -1,79 +1,117 @@
-import React from 'react'
-import LabeledInput from "../Elements/LabeledInput";
+import React, { useContext, useState } from "react";
 import Button from "../Elements/Button";
-import GoogleIcon from "../Elements/GoogleIcon";
+import LabeledInput from "../Elements/LabeledInput";
 import { Link } from "react-router-dom";
+import { ThemeContext } from "../../context/themeContext";
 
-function FormSignUp() {
-    return (
-        <>
-            <div className="w-full max-w-md mx-auto">
+const FormSignUp = () => {
+  const { theme } = useContext(ThemeContext);
+  const [showPassword, setShowPassword] = useState(false);
 
-                {/* Logo */}
-                <h1 className="text-3xl font-bold text-center text-teal-600 mb-6">
-                </h1>
-                <p className="text-center text-xl font-semibold mb-8">
-                    Create an account
-                </p>
+  return (
+    <form className="transition-all duration-300">
+      <div className="mb-4">
+        <LabeledInput
+          label="Name"
+          type="text"
+          placeholder="Tanzir Rahman"
+          name="name"
+        />
+      </div>
 
-                {/* Input Fields */}
-                <div className="space-y-4">
-                    <LabeledInput
-                        label="Name"
-                        placeholder="Tanzir Rahman"
-                        type="text"
-                    />
+      <div className="mb-4">
+        <LabeledInput
+          label="Email Address"
+          type="email"
+          placeholder="hello@example.com"
+          name="email"
+        />
+      </div>
 
-                    <LabeledInput
-                        label="Email Address"
-                        placeholder="hello@example.com"
-                        type="email"
-                    />
+      <div className="mb-4 relative">
+        <LabeledInput
+          label="Password"
+          type={showPassword ? "text" : "password"}
+          placeholder="*************"
+          name="password"
+        />
+        <button
+          type="button"
+          onClick={() => setShowPassword(!showPassword)}
+          className="absolute top-[40px] right-3 text-slate-400 hover:text-slate-600 transition-colors"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            strokeWidth={1.5}
+            stroke="currentColor"
+            className="w-5 h-5"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"
+            />
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+            />
+          </svg>
+        </button>
+      </div>
 
-                    <LabeledInput
-                        label="Password"
-                        placeholder="• • • • • • • • • •"
-                        type="password"
-                        passwordEye={true}
-                    />
-                </div>
+      <div className="mb-6">
+        <p className="text-xs text-slate-500">
+          By continuing, you agree to our{" "}
+          <span
+            className="font-bold cursor-pointer hover:underline transition-colors"
+            style={{ color: theme.color }}
+          >
+            terms of service
+          </span>
+          .
+        </p>
+      </div>
 
-                {/* Terms */}
-                <p className="text-xs text-gray-500 mt-4 mb-6 text-center">
-                    By continuing, you agree to our{" "}
-                    <span className="text-teal-600 font-medium">terms of service</span>.
-                </p>
+      <Button
+        type="submit"
+        className="w-full text-white transition-all duration-200 hover:opacity-90 active:scale-95"
+        style={{ backgroundColor: theme.color }}
+      >
+        Sign up
+      </Button>
 
-                {/* Sign up Button */}
-                <Button className="w-full py-3 bg-teal-600 hover:bg-teal-700 text-white">
-                    Sign up
-                </Button>
+      <div className="my-6 flex items-center justify-center relative">
+        <div className="border-t border-slate-300 w-full absolute"></div>
+        <span className="px-3 bg-white relative z-10 text-slate-400 text-sm">
+          or sign up with
+        </span>
+      </div>
 
-                {/* Divider */}
-                <div className="flex items-center my-6">
-                    <div className="grow h-px bg-gray-300"></div>
-                    <span className="px-3 text-gray-500 text-sm">or sign up with</span>
-                    <div className="grow h-px bg-gray-300"></div>
-                </div>
+      <Button
+        variant="secondary"
+        type="button"
+        className="w-full bg-gray-100 text-slate-600 hover:bg-gray-200 transition-all"
+      >
+        <span className="flex items-center justify-center gap-2">
+          Continue with Google
+        </span>
+      </Button>
 
-                {/* Google Login */}
-                <button className="w-full flex items-center justify-center gap-3 py-3 border border-gray-300 rounded-xl hover:bg-gray-100 transition">
-                    <GoogleIcon />
-                    <span className="text-gray-700 font-medium">
-                        Continue with Google
-                    </span>
-                </button>
+      <p className="text-sm mt-5 text-center text-slate-500">
+        Already have an account?{" "}
+        <Link
+          to="/login"
+          className="font-bold hover:underline transition-colors"
+          style={{ color: theme.color }}
+        >
+          Sign in here
+        </Link>
+      </p>
+    </form>
+  );
+};
 
-                {/* Already have account */}
-                <p className="text-center text-sm text-gray-600 mt-6">
-                    Already have an account?{" "}
-                    <Link to="/login" className="text-teal-600 font-semibold">
-                        Sign in here
-                    </Link>
-                </p>
-            </div>
-        </>
-    )
-}
-
-export default FormSignUp
+export default FormSignUp;

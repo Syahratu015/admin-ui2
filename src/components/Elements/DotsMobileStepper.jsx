@@ -7,66 +7,66 @@ import KeyboardArrowRight from "@mui/icons-material/KeyboardArrowRight";
 import { ThemeContext } from "../../context/themeContext";
 
 export default function DotsMobileStepper(props) {
-    const { data } = props;
-    const { theme: themeMode } = React.useContext(ThemeContext);
+  const { data } = props;
+  const theme = useTheme();
+  const [activeStep, setActiveStep] = React.useState(0);
 
-    const theme = useTheme();
-    const [activeStep, setActiveStep] = React.useState(0);
+  // Mengambil state global theme dan aliaskan menjadi themeMode
+  const { theme: themeMode } = React.useContext(ThemeContext);
 
-    const handleNext = () => {
-        setActiveStep((prevActiveStep) => prevActiveStep + 1);
-    };
+  const handleNext = () => {
+    setActiveStep((prevActiveStep) => prevActiveStep + 1);
+  };
 
-    const handleBack = () => {
-        setActiveStep((prevActiveStep) => prevActiveStep - 1);
-    };
+  const handleBack = () => {
+    setActiveStep((prevActiveStep) => prevActiveStep - 1);
+  };
 
-    return (
-        <>
-            <div>{data[activeStep]}</div>
-            <MobileStepper
-                variant="dots"
-                steps={data.length}
-                position="static"
-                activeStep={activeStep}
-                sx={{
-                    maxWidth: "400",
-                    flexGrow: 1,
-                    "& .MuiMobileStepper-dot": {
-                        backgroundColor: "darkgray"
-                    },
-                    "& .MuiMobileStepper-dotActive": {
-                        backgroundColor: themeMode.color,
-                    },
-                }}
-                nextButton={
-                    <Button
-                        size="small"
-                        onClick={handleNext}
-                        disabled={activeStep === data.length - 1}
-                        sx={{ color: "black" }}
-                    >
-                        Next
-                        {theme.direction === "rtl" ? (
-                            <KeyboardArrowLeft />
-                        ) : (
-                            <KeyboardArrowRight />
-                        )}
-                    </Button>
-                }
-                backButton={
-                    <Button size="small" onClick={handleBack} disabled={activeStep === 0}
-                    sx={{ color: "black" }}
-                    >
-                        {theme.direction === "rtl" ? (
-                            <KeyboardArrowRight />
-                        ) : (
-                            <KeyboardArrowLeft />
-                        )}
-                        Back
-                    </Button>
-                }
-            />
-        </>
-    );
+  return (
+    <>
+      <div>{data[activeStep]}</div>
+      <MobileStepper
+        variant="dots"
+        steps={data.length}
+        position="static"
+        activeStep={activeStep}
+        sx={{
+          maxWidth: "400",
+          flexGrow: 1,
+          "& .MuiMobileStepper-dot": { backgroundColor: "darkgray" },
+          "& .MuiMobileStepper-dotActive": { backgroundColor: themeMode.color },
+        }}
+        nextButton={
+          <Button
+            size="small"
+            onClick={handleNext}
+            disabled={activeStep === data.length - 1}
+            sx={{ color: "black" }}
+          >
+            Next
+            {theme.direction === "rtl" ? (
+              <KeyboardArrowLeft />
+            ) : (
+              <KeyboardArrowRight />
+            )}
+          </Button>
+        }
+        backButton={
+          <Button
+            size="small"
+            onClick={handleBack}
+            disabled={activeStep === 0}
+            sx={{ color: "black" }}
+          >
+            {theme.direction === "rtl" ? (
+              <KeyboardArrowRight />
+            ) : (
+              <KeyboardArrowLeft />
+            )}
+            Back
+          </Button>
+        }
+      />
+    </>
+  );
 }

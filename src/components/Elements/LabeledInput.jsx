@@ -1,17 +1,22 @@
-import React from 'react'
-import Input from "./Input";
+const LabeledInput = ({
+  label,
+  type,
+  placeholder,
+  value,
+  onChange,
+}) => {
+  return (
+    <div className="flex flex-col gap-2">
+      <label className="text-sm font-medium">{label}</label>
+      <input
+        type={type}
+        placeholder={placeholder}
+        value={value}
+        onChange={onChange}
+        className="border rounded-lg px-4 py-2 focus:outline-none"
+      />
+    </div>
+  );
+};
 
-function LabeledInput(props) {
-    const { label, id, ...rest } = props;
-
-    return (
-        <>
-            <label htmlFor={id} className="block text-sm mb-2">
-                {label}
-            </label>
-            <Input id={id} {...rest} />
-        </>
-    )
-}
-
-export default LabeledInput
+export default LabeledInput;
